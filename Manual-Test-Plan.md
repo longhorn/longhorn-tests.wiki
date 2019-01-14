@@ -15,10 +15,6 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 2. When using with CSI driver, one node with controller and pod down should result in Kubernetes migrate the pod to another node, and Longhorn volume should be able to be used on that node as well.
 3. [TO-DECIDE] Reboot the node that the controller attached to. After reboot complete, the volume should be reattached to the node.
 
-## Storage space check
-1. *[automatable]* Verify that when a replica got deleted, the storage space would be released from the hard disk.
-2. *[automatable]* Verify that when a volume got deleted, the storage space would be released from the hard disk.
-
 ## Upgrade test
 Old version with both attached volumes and detached volumes. After upgrade:
 1. Check the contents of the attached volumes are good.

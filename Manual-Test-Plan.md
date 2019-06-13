@@ -18,11 +18,12 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 ## Longhorn Upgrade test
 Old version with both attached volumes and detached volumes. After upgrade:
 1. Check the contents of the attached volumes are good.
-2. Manager cannot do anything about the attached volumes except detaching it.
-3. Manager cannot live-upgrade the attached volumes if the version is incompatible.
-4. Manager cannot reattach an existing volume until the user has upgraded the engine image to a manager supported version.
-5. After offline or online (live) engine upgrade, check the contents of the volumes are valid.
-6. For the volume never been attached in the old version, check it's attachable after upgrade.
+1. Delete one replica of an existing volume. It should be rebuilt without issue.
+1. Manager cannot do anything about the attached volumes except detaching it.
+1. Manager cannot live-upgrade the attached volumes if the version is incompatible.
+1. Manager cannot reattach an existing volume until the user has upgraded the engine image to a manager supported version.
+1. After offline or online (live) engine upgrade, check the contents of the volumes are valid.
+1. For the volume never been attached in the old version, check it's attachable after upgrade.
 
 ## Kubernetes upgrade test
 We also need to cover the Kubernetes upgrade process for supported Kubernetes version, make sure pod and volumes works after a major version upgrade.

@@ -18,7 +18,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 ## Longhorn Upgrade test
 Old version with both attached volumes and detached volumes. After upgrade:
 1. Check the contents of the attached volumes are good.
-1. Delete one replica of an existing volume. It should be rebuilt without issue.
+1. If it's a live upgrade, delete one replica of an existing volume. It should be rebuilt without issue.
 1. Manager cannot do anything about the attached volumes except detaching it.
 1. Manager cannot live-upgrade the attached volumes if the version is incompatible.
 1. Manager cannot reattach an existing volume until the user has upgraded the engine image to a manager supported version.

@@ -1,1 +1,1 @@
-This page will record the CPU utilization for each official release.
+This page will record the CPU utilization (without load) for each official release.

@@ -11,16 +11,16 @@ This page will record the CPU utilization (without load) for each official relea
 > $ kubectl top node
 ```
 NAME                     CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
-controller               219m         10%    1212Mi          31%       
-longhorn-01              74m          3%     799Mi           20%       
-longhorn-02              99m          4%     878Mi           22%       
-longhorn-03              105m         5%     822Mi           21% 
+controller               131m         6%     1023Mi          26%       
+longhorn-01              99m          4%     751Mi           19%       
+longhorn-02              68m          3%     776Mi           20%       
+longhorn-03              60m          3%     767Mi           19%     
 ```
 ---
 
 - Longhorn version:
-  - Longhorn manager:   longhorn/longhorn-manager@227c328
-  - Longhorn engine:      longhorn/longhorn-engine@4c0954f
+  - Longhorn manager:   longhorn/longhorn-manager@v0.8.0
+  - Longhorn engine:      longhorn/longhorn-engine@v0.8.0
 
 #### Longhorn installed - without any workload
 -----------------------------------------
@@ -28,38 +28,48 @@ longhorn-03              105m         5%     822Mi           21%
 > $ kubectl top node
 ```
 NAME                     CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
-controller               228m         11%    1300Mi          33%       
-longhorn-01              391m         19%    1196Mi          31%       
-longhorn-02              315m         15%    1073Mi          27%       
-longhorn-03              394m         19%    1038Mi          27%     
+controller               222m         11%    1168Mi          30%       
+longhorn-01              221m         11%    810Mi           21%       
+longhorn-02              168m         8%     844Mi           21%       
+longhorn-03              150m         7%     920Mi           23%       
+     
 ```
 
 > $ kubectl top pod -n longhorn-system 
 ```
-NAME                                        CPU(cores)   MEMORY(bytes)   
-csi-attacher-799cdf866b-c5xgw               1m           4Mi             
-csi-attacher-799cdf866b-njj2w               3m           7Mi             
-csi-attacher-799cdf866b-qlfnh               1m           4Mi             
-csi-provisioner-7f4bccb59-9zphg             1m           5Mi             
-csi-provisioner-7f4bccb59-b28xb             3m           7Mi             
-csi-provisioner-7f4bccb59-qf6h5             1m           4Mi             
-engine-image-ei-605a0f3e-98tc7              4m           1Mi             
-engine-image-ei-605a0f3e-g2bv5              5m           1Mi             
-engine-image-ei-605a0f3e-rzr87              5m           12Mi            
-instance-manager-e-1992263f                 4m           6Mi             
-instance-manager-e-4cdeaa4b                 7m           6Mi             
-instance-manager-e-a3a8d7c7                 7m           6Mi             
-instance-manager-r-13b1a15b                 5m           6Mi             
-instance-manager-r-55eef258                 5m           6Mi             
-instance-manager-r-6add1e50                 6m           6Mi             
-longhorn-csi-plugin-bcccl                   1m           9Mi             
-longhorn-csi-plugin-dmdpf                   1m           9Mi             
-longhorn-csi-plugin-vsvwd                   0m           9Mi             
-longhorn-driver-deployer-5b4ccbb698-n9gkm   1m           7Mi             
-longhorn-manager-5ch49                      9m           23Mi            
-longhorn-manager-6mqjt                      17m          23Mi            
-longhorn-manager-c498f                      12m          23Mi            
-longhorn-ui-767f8df58f-l8vdm                0m           2Mi   
+NAME                                       CPU(cores)   MEMORY(bytes)   
+compatible-csi-attacher-d9fb48bcf-xc4v8    1m           6Mi             
+csi-attacher-78bf9b9898-29chl              1m           5Mi             
+csi-attacher-78bf9b9898-tpgtc              1m           5Mi             
+csi-attacher-78bf9b9898-z28bv              1m           6Mi             
+csi-provisioner-8599d5bf97-h5cx5           1m           6Mi             
+csi-provisioner-8599d5bf97-p66w8           1m           7Mi             
+csi-provisioner-8599d5bf97-z6ktr           1m           6Mi             
+csi-resizer-586665f745-cjxtd               1m           5Mi             
+csi-resizer-586665f745-cq2vz               1m           5Mi             
+csi-resizer-586665f745-gtj8p               1m           5Mi             
+engine-image-ei-c2fd0b6c-b7l6k             2m           1Mi             
+engine-image-ei-c2fd0b6c-kq64j             2m           12Mi            
+engine-image-ei-c2fd0b6c-rrj6b             2m           1Mi             
+engine-image-ei-c2fd0b6c-vns76             2m           1Mi             
+instance-manager-e-b836d04e                3m           5Mi             
+instance-manager-e-c877e862                3m           5Mi             
+instance-manager-e-d4adc809                4m           4Mi             
+instance-manager-e-d51dc74d                4m           5Mi             
+instance-manager-r-51d35938                3m           4Mi             
+instance-manager-r-63e8bca0                3m           4Mi             
+instance-manager-r-856b63f0                4m           5Mi             
+instance-manager-r-9e69b033                5m           4Mi             
+longhorn-csi-plugin-27zf8                  1m           14Mi            
+longhorn-csi-plugin-6dd7g                  1m           15Mi            
+longhorn-csi-plugin-8rv7r                  1m           14Mi            
+longhorn-csi-plugin-j6pxg                  1m           14Mi            
+longhorn-driver-deployer-fdcb6ff55-tgc9j   1m           7Mi             
+longhorn-manager-bfxlx                     9m           20Mi            
+longhorn-manager-dkzlm                     5m           23Mi            
+longhorn-manager-q4522                     4m           23Mi            
+longhorn-manager-xtxqp                     2m           20Mi            
+longhorn-ui-bc6786d84-v5nq7                0m           2Mi     
 ```
 
 
@@ -69,38 +79,48 @@ longhorn-ui-767f8df58f-l8vdm                0m           2Mi
 > $ kubectl top node
 ```
 NAME                     CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
-controller               260m         13%    1300Mi          33%       
-longhorn-01              390m         19%    1201Mi          31%       
-longhorn-02              330m         16%    1078Mi          28%       
-longhorn-03              433m         21%    1048Mi          27%       
+controller               236m         11%    1174Mi          30%       
+longhorn-01              246m         12%    818Mi           21%       
+longhorn-02              177m         8%     850Mi           22%       
+longhorn-03              162m         8%     927Mi           24%       
+
 ```
 
 > $ kubectl top pod -n longhorn-system 
 ```
-NAME                                        CPU(cores)   MEMORY(bytes)   
-csi-attacher-799cdf866b-c5xgw               1m           4Mi             
-csi-attacher-799cdf866b-njj2w               3m           7Mi             
-csi-attacher-799cdf866b-qlfnh               1m           4Mi             
-csi-provisioner-7f4bccb59-9zphg             1m           5Mi             
-csi-provisioner-7f4bccb59-b28xb             3m           7Mi             
-csi-provisioner-7f4bccb59-qf6h5             1m           4Mi             
-engine-image-ei-605a0f3e-98tc7              4m           1Mi             
-engine-image-ei-605a0f3e-g2bv5              5m           1Mi             
-engine-image-ei-605a0f3e-rzr87              5m           12Mi            
-instance-manager-e-1992263f                 4m           6Mi             
-instance-manager-e-4cdeaa4b                 7m           6Mi             
-instance-manager-e-a3a8d7c7                 6m           6Mi             
-instance-manager-r-13b1a15b                 7m           6Mi             
-instance-manager-r-55eef258                 4m           6Mi             
-instance-manager-r-6add1e50                 6m           6Mi             
-longhorn-csi-plugin-bcccl                   1m           9Mi             
-longhorn-csi-plugin-dmdpf                   0m           9Mi             
-longhorn-csi-plugin-vsvwd                   1m           9Mi             
-longhorn-driver-deployer-5b4ccbb698-n9gkm   0m           7Mi             
-longhorn-manager-5ch49                      15m          23Mi            
-longhorn-manager-6mqjt                      30m          23Mi            
-longhorn-manager-c498f                      12m          23Mi            
-longhorn-ui-767f8df58f-l8vdm                1m           2Mi   
+NAME                                       CPU(cores)   MEMORY(bytes)   
+compatible-csi-attacher-d9fb48bcf-xc4v8    1m           7Mi             
+csi-attacher-78bf9b9898-29chl              1m           5Mi             
+csi-attacher-78bf9b9898-tpgtc              1m           5Mi             
+csi-attacher-78bf9b9898-z28bv              1m           7Mi             
+csi-provisioner-8599d5bf97-h5cx5           1m           6Mi             
+csi-provisioner-8599d5bf97-p66w8           1m           7Mi             
+csi-provisioner-8599d5bf97-z6ktr           1m           6Mi             
+csi-resizer-586665f745-cjxtd               1m           5Mi             
+csi-resizer-586665f745-cq2vz               1m           5Mi             
+csi-resizer-586665f745-gtj8p               1m           5Mi             
+engine-image-ei-c2fd0b6c-b7l6k             2m           1Mi             
+engine-image-ei-c2fd0b6c-kq64j             2m           12Mi            
+engine-image-ei-c2fd0b6c-rrj6b             2m           1Mi             
+engine-image-ei-c2fd0b6c-vns76             3m           1Mi             
+instance-manager-e-b836d04e                3m           6Mi             
+instance-manager-e-c877e862                4m           6Mi             
+instance-manager-e-d4adc809                3m           6Mi             
+instance-manager-e-d51dc74d                4m           6Mi             
+instance-manager-r-51d35938                4m           5Mi             
+instance-manager-r-63e8bca0                4m           5Mi             
+instance-manager-r-856b63f0                4m           5Mi             
+instance-manager-r-9e69b033                5m           5Mi             
+longhorn-csi-plugin-27zf8                  1m           14Mi            
+longhorn-csi-plugin-6dd7g                  1m           14Mi            
+longhorn-csi-plugin-8rv7r                  1m           14Mi            
+longhorn-csi-plugin-j6pxg                  1m           14Mi            
+longhorn-driver-deployer-fdcb6ff55-tgc9j   1m           7Mi             
+longhorn-manager-bfxlx                     3m           21Mi            
+longhorn-manager-dkzlm                     2m           23Mi            
+longhorn-manager-q4522                     3m           22Mi            
+longhorn-manager-xtxqp                     7m           21Mi            
+longhorn-ui-bc6786d84-v5nq7                1m           2Mi  
 ```
 
 #### Longhorn installed - one volume (attached)
@@ -109,37 +129,46 @@ longhorn-ui-767f8df58f-l8vdm                1m           2Mi
 > $ kubectl top node
 ```
 NAME                     CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
-controller               259m         12%    1312Mi          34%       
-longhorn-01              406m         20%    1245Mi          32%       
-longhorn-02              324m         16%    1091Mi          28%       
-longhorn-03              404m         20%    1058Mi          27%  
+controller               241m         12%    1177Mi          30%       
+longhorn-01              215m         10%    819Mi           21%       
+longhorn-02              142m         7%     852Mi           22%       
+longhorn-03              159m         7%     930Mi           24%       
 ```
 
 
 > $ kubectl top pod -n longhorn-system 
 ```
 NAME                                        CPU(cores)   MEMORY(bytes)   
-csi-attacher-799cdf866b-c5xgw               1m           4Mi             
-csi-attacher-799cdf866b-njj2w               3m           7Mi             
-csi-attacher-799cdf866b-qlfnh               1m           4Mi             
-csi-provisioner-7f4bccb59-9zphg             1m           5Mi             
-csi-provisioner-7f4bccb59-b28xb             3m           7Mi             
-csi-provisioner-7f4bccb59-qf6h5             1m           4Mi             
-engine-image-ei-605a0f3e-98tc7              4m           1Mi             
-engine-image-ei-605a0f3e-g2bv5              4m           7Mi             
-engine-image-ei-605a0f3e-rzr87              6m           12Mi            
-instance-manager-e-1992263f                 5m           6Mi             
-instance-manager-e-4cdeaa4b                 9m           15Mi            
-instance-manager-e-a3a8d7c7                 5m           6Mi             
-instance-manager-r-13b1a15b                 7m           17Mi            
-instance-manager-r-55eef258                 5m           17Mi            
-instance-manager-r-6add1e50                 7m           17Mi            
-longhorn-csi-plugin-bcccl                   1m           9Mi             
-longhorn-csi-plugin-dmdpf                   1m           9Mi             
-longhorn-csi-plugin-vsvwd                   1m           9Mi             
-longhorn-driver-deployer-5b4ccbb698-n9gkm   0m           7Mi             
-longhorn-manager-5ch49                      11m          24Mi            
-longhorn-manager-6mqjt                      24m          25Mi            
-longhorn-manager-c498f                      22m          28Mi            
-longhorn-ui-767f8df58f-l8vdm                1m           2Mi    
+compatible-csi-attacher-d9fb48bcf-xc4v8    1m           6Mi             
+csi-attacher-78bf9b9898-29chl              1m           4Mi             
+csi-attacher-78bf9b9898-tpgtc              1m           4Mi             
+csi-attacher-78bf9b9898-z28bv              1m           6Mi             
+csi-provisioner-8599d5bf97-h5cx5           1m           5Mi             
+csi-provisioner-8599d5bf97-p66w8           1m           6Mi             
+csi-provisioner-8599d5bf97-z6ktr           1m           5Mi             
+csi-resizer-586665f745-cjxtd               1m           4Mi             
+csi-resizer-586665f745-cq2vz               1m           5Mi             
+csi-resizer-586665f745-gtj8p               1m           4Mi             
+engine-image-ei-c2fd0b6c-b7l6k             2m           1Mi             
+engine-image-ei-c2fd0b6c-kq64j             2m           12Mi            
+engine-image-ei-c2fd0b6c-rrj6b             2m           14Mi            
+engine-image-ei-c2fd0b6c-vns76             4m           1Mi             
+instance-manager-e-b836d04e                3m           6Mi             
+instance-manager-e-c877e862                6m           12Mi            
+instance-manager-e-d4adc809                4m           6Mi             
+instance-manager-e-d51dc74d                6m           6Mi             
+instance-manager-r-51d35938                3m           5Mi             
+instance-manager-r-63e8bca0                5m           16Mi            
+instance-manager-r-856b63f0                6m           16Mi            
+instance-manager-r-9e69b033                8m           16Mi            
+longhorn-csi-plugin-27zf8                  1m           14Mi            
+longhorn-csi-plugin-6dd7g                  1m           14Mi            
+longhorn-csi-plugin-8rv7r                  1m           14Mi            
+longhorn-csi-plugin-j6pxg                  1m           14Mi            
+longhorn-driver-deployer-fdcb6ff55-tgc9j   1m           7Mi             
+longhorn-manager-bfxlx                     8m           21Mi            
+longhorn-manager-dkzlm                     5m           23Mi            
+longhorn-manager-q4522                     21m          24Mi            
+longhorn-manager-xtxqp                     2m           21Mi            
+longhorn-ui-bc6786d84-v5nq7                1m           2Mi             
 ```

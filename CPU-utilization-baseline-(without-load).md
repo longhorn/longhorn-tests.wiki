@@ -19,8 +19,9 @@ longhorn-03              60m          3%     767Mi           19%
 ---
 
 - Longhorn version:
-  - Longhorn manager:   longhorn/longhorn-manager@v0.8.0
-  - Longhorn engine:      longhorn/longhorn-engine@v0.8.0
+  - Longhorn manager:           longhorn/longhorn-manager@v0.8.0
+  - Longhorn engine:            longhorn/longhorn-engine@v0.8.0
+  - Longhorn instance manager:  longhorn/longhorn-engine@v1_20200301
 
 #### Longhorn installed - without any workload
 -----------------------------------------

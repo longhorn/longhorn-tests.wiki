@@ -28,15 +28,6 @@ Old version with both attached volumes and detached volumes. After upgrade:
 ## Kubernetes upgrade test
 We also need to cover the Kubernetes upgrade process for supported Kubernetes version, make sure pod and volumes works after a major version upgrade.
 
-## Driver test
-In all the following setups, longhorn-tests should pass.
-1. Deploy on v1.8, with FlexvolumeDir set to empty. Driver auto-detection should work and choose Flexvolume. FlexvolumeDir auto-detection should work.
-2. Deploy on v1.9, set FlexvolumeDir correctly. Driver auto-detection should work and choose Flexvolume. But FlexvolumeDir auto-detection won't work (so need to set the FlexvolumeDir)
-3. Deploy on MountPropagation disabled on v1.10, RKE version before https://github.com/rancher/rke/issues/765 resolved. This version has MountPropagation disabled. Driver auto-detection should deploy Flexvolume (instead of CSI) in this version.
-3.1. e.g. https://github.com/rancher/rke/commit/2e82c18d4b6fe3afbb3970cbf518b5c0a811bcaa
-4. Deploy on normal Kubernetes v1.10. CSI should be deployed.
-5. Deploy on normal Kubernetes v1.10 and specify Flexvolume as the driver. Flexvolume should be deployed.
-
 ## New Node with Custom Data Directory
 1. Make sure that the default `Longhorn` setup has all nodes with
 `/var/lib/rancher/longhorn/` as the default Longhorn disk under the `Node`

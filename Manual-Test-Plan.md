@@ -40,3 +40,6 @@ This step will vary depending on how the cluster has been deployed.
 4. Go back to the `Node` page. The page should now list the new `node`.
 Expanding the node should show a default disk of whichever directory was
 specified in step 2.
+
+## Air gap installation
+Need to test air gap installation manually for now.

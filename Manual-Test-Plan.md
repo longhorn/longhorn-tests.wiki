@@ -43,3 +43,6 @@ specified in step 2.
 
 ## Air gap installation
 Need to test air gap installation manually for now.
+
+## Operating System specific tests
+For older Kernels like Suse SLES12SP3 we require the user to provide custom ext4 filesystem settings, a manual test documented [here](https://github.com/longhorn/longhorn-tests/wiki/Test-Scenarios-for-Suse-SLES12SP3---custom-filesystem-paramters) is required.

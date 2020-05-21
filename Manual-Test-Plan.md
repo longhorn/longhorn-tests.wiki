@@ -12,7 +12,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 
 ## Physical node down
 1. One physical node down should result in the state of that node change to `Down`
-2. When using with CSI driver, one node with controller and pod down should result in Kubernetes migrate the pod to another node, and Longhorn volume should be able to be used on that node as well.
+2. When using with CSI driver, one node with controller and pod down should result in Kubernetes migrate the pod to another node, and Longhorn volume should be able to be used on that node as well. Test scenarios for this are documented [here](https://github.com/longhorn/longhorn-tests/wiki/Test-scenarios-for-auto-detach-of-deployment-pod's-volume-when-the-node-is-down)
 3. Reboot the node that the controller attached to. After reboot complete, the volume should be reattached to the node.
 
 ## Longhorn Upgrade test

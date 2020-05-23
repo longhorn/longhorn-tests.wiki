@@ -47,6 +47,10 @@ This step will vary depending on how the cluster has been deployed.
 Expanding the node should show a default disk of whichever directory was
 specified in step 2.
 
+## Backup & Restore tests
+Anytime we identify a backup & restore issue we should add it to these [Test Scenarios](https://github.com/longhorn/longhorn-tests/wiki/Test-Scenarios-for-Backups-&-Restore).
+In general it's important to test concurrent backup & deletion & restoration operations.
+
 ## Air gap installation
 Need to test air gap installation manually for now.
 

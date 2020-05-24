@@ -57,7 +57,7 @@ Need to test air gap installation manually for now.
 ## Operating System specific tests
 For older Kernels like Suse SLES12SP3 we require the user to provide custom ext4 filesystem settings, a manual test documented [here](https://github.com/longhorn/longhorn-tests/wiki/Test-Scenarios-for-Suse-SLES12SP3---custom-filesystem-paramters) is required.
 
-# Node drain and deletion test
+## Node drain and deletion test
 Make sure the volumes on the drained/removed node can be detached or recovered correctly. The related issue: https://github.com/longhorn/longhorn/issues/1214
 1. Deploy a 3 node k3s cluster - all nodes have control+worker nodes N1, N2, N3.
 2. Deploy Longhorn.

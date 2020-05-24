@@ -56,3 +56,15 @@ Need to test air gap installation manually for now.
 
 ## Operating System specific tests
 For older Kernels like Suse SLES12SP3 we require the user to provide custom ext4 filesystem settings, a manual test documented [here](https://github.com/longhorn/longhorn-tests/wiki/Test-Scenarios-for-Suse-SLES12SP3---custom-filesystem-paramters) is required.
+
+# Node drain and deletion test
+Make sure the volumes on the drained/removed node can be detached or recovered correctly. The related issue: https://github.com/longhorn/longhorn/issues/1214
+1. Deploy a 3 node k3s cluster - all nodes have control+worker nodes N1, N2, N3.
+2. Deploy Longhorn.
+3. Create a 3-replica volume in longhorn, create the related PV/PVC/Pod. The volume is attached to node N1.
+4. Write some data to the volume and get the md5sum.
+5. Drain and remove node N2, which contains one replica only.
+6. Wait for the volume Degraded.
+7. Force drain and remove node N1, which is the node volume attached to.
+8. Wait for the volume detaching then being recovered to `healthy` state.
+9. Validate the volume content.

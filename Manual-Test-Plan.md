@@ -66,5 +66,5 @@ Make sure the volumes on the drained/removed node can be detached or recovered c
 5. Drain and remove node N2, which contains one replica only.
 6. Wait for the volume Degraded.
 7. Force drain and remove node N1, which is the node volume attached to.
-8. Wait for the volume detaching then being recovered to `healthy` state.
+8. Wait for the volume detaching then being recovered to `Degraded` state.
 9. Validate the volume content.

@@ -26,9 +26,9 @@ This one is a special case, were the volume only contains 1 backup, which the us
 ## [#1431](https://github.com/longhorn/longhorn/issues/1431) backup block deletion test
 - create vol `blk`and mount to a node on `/mnt/blk`
 - take backup(1)
-- `dd if=/dev/urandom of=/mnt/blk/data2 bs=1024 count=10 status=progress`
+- `dd if=/dev/urandom of=/mnt/blk/data2 bs=2097152 count=10 status=progress`
 - take backup(2)
-- `dd if=/dev/urandom of=/mnt/blk/data3 bs=1024 count=10 status=progress`
+- `dd if=/dev/urandom of=/mnt/blk/data3 bs=2097152 count=10 status=progress`
 - take backup(3)
 - diff backup(2) backup(3) (run through json beautifier for easier comparison)
 - delete backup(2)

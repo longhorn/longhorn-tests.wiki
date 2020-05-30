@@ -23,7 +23,7 @@ This one is a special case, were the volume only contains 1 backup, which the us
 - verify that backup(1) has been deleted
 - verify that all blocks mentioned in the backup(2).cfg file are present in the blocks directory.
 
-## [#1326](https://github.com/longhorn/longhorn/issues/1431) backup block deletion test
+## [#1431](https://github.com/longhorn/longhorn/issues/1431) backup block deletion test
 - create vol `blk`and mount to a node on `/mnt/blk`
 - take backup(1)
 - `dd if=/dev/urandom of=/mnt/blk/data2 bs=1024 count=10 status=progress`

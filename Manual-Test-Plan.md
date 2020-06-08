@@ -76,3 +76,30 @@ Make sure the volumes on the drained/removed node can be detached or recovered c
 4. The system should come up successfully. The logs of the `Engine Image` pod should only say `installed`, and the system should be able to deploy a `Volume` successfully from the UI.
 
 Note: There appears to be some problems with running `k3s` on `CentOS`, presumably due to the `firewalld` rules. This seems to be reported in rancher/k3s#977. I ended up disabling `firewalld` with `systemctl stop firewalld` in order to get `k3s` working.
+
+## Instance manager pod recovery [[#870](https://github.com/longhorn/longhorn/issues/870)]:
+1. Set an invalid value (Too large to crash the instance manager pods. e.g., 10) for `Guaranteed Engine CPU`.
+2. Verify instance(engine/replica) manager pods will be recreated again and again. 
+3. Check the managers' log. (Use `kubetail longhorn-manager -n longhorn-system`). Make sure there is no NPE error logs like:
+```
+[longhorn-manager-67nhs] E1112 21:58:14.037140       1 runtime.go:69] Observed a panic: "send on closed channel" (send on closed channel)
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:76
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:65
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:51
+[longhorn-manager-67nhs] /usr/local/go/src/runtime/panic.go:679
+[longhorn-manager-67nhs] /usr/local/go/src/runtime/chan.go:252
+[longhorn-manager-67nhs] /usr/local/go/src/runtime/chan.go:127
+......
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/controller/instance_manager_controller.go:223
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/wait/wait.go:152
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/wait/wait.go:153
+[longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/wait/wait.go:88
+[longhorn-manager-67nhs] /usr/local/go/src/runtime/asm_amd64.s:1357
+[longhorn-manager-67nhs] panic: send on closed channel [recovered]
+[longhorn-manager-67nhs] panic: send on closed channel
+......
+```
+4. Set `Guaranteed Engine CPU` to 0.25 and wait for all instance manager pods running.
+5. Create and attach a volume. Then verify the volume works fine.
+6. Repeat step1 to step4 for 3 times.
+

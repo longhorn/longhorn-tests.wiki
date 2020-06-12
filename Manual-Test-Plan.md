@@ -10,6 +10,13 @@ We're also working on converting the manual tests to the automation test as well
 
 The `controller` below is referring to the Longhorn Engine working as the controller. It's not the Kubernetes controller in the Longhorn Manager.
 
+## Air gap installation with an instance-manager-image name longer than 63 characters
+
+1. Host instance manager image under a name more than 63 characters in Docker hub
+2. Update longhorn-manager deployment flag --instance-manager-image to that value
+3. Try to create a new volume and attach it.
+
+Expected behavior:There should be no error.
 ## Physical node down
 1. One physical node down should result in the state of that node change to `Down`
 2. When using with CSI driver, one node with controller and pod down should result in Kubernetes migrate the pod to another node, and Longhorn volume should be able to be used on that node as well. Test scenarios for this are documented [here](https://github.com/longhorn/longhorn-tests/wiki/Test-scenarios-for-auto-detach-of-deployment-pod's-volume-when-the-node-is-down)

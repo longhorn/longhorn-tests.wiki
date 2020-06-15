@@ -85,9 +85,10 @@ Make sure the volumes on the drained/removed node can be detached or recovered c
 Note: There appears to be some problems with running `k3s` on `CentOS`, presumably due to the `firewalld` rules. This seems to be reported in rancher/k3s#977. I ended up disabling `firewalld` with `systemctl stop firewalld` in order to get `k3s` working.
 
 ## Instance manager pod recovery [[#870](https://github.com/longhorn/longhorn/issues/870)]:
-1. Set an invalid value (Too large to crash the instance manager pods. e.g., 10) for `Guaranteed Engine CPU`.
-2. Verify instance(engine/replica) manager pods will be recreated again and again. 
-3. Check the managers' log. (Use `kubetail longhorn-manager -n longhorn-system`). Make sure there is no NPE error logs like:
+1. Create and attach a volume.
+2. Set an invalid value (Too large to crash the instance manager pods. e.g., 10) for `Guaranteed Engine CPU`.
+3. Verify instance(engine/replica) manager pods will be recreated again and again. 
+4. Check the managers' log. (Use `kubetail longhorn-manager -n longhorn-system`). Make sure there is no NPE error logs like:
 ```
 [longhorn-manager-67nhs] E1112 21:58:14.037140       1 runtime.go:69] Observed a panic: "send on closed channel" (send on closed channel)
 [longhorn-manager-67nhs] /go/src/github.com/longhorn/longhorn-manager/vendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:76
@@ -106,9 +107,9 @@ Note: There appears to be some problems with running `k3s` on `CentOS`, presumab
 [longhorn-manager-67nhs] panic: send on closed channel
 ......
 ```
-4. Set `Guaranteed Engine CPU` to 0.25 and wait for all instance manager pods running.
-5. Create and attach a volume. Then verify the volume works fine.
-6. Repeat step1 to step4 for 3 times.
+5. Set `Guaranteed Engine CPU` to 0.25 and wait for all instance manager pods running.
+6. Delete and recreate the volume. Then verify the volume works fine.
+7. Repeat step1 to step6 for 3 times.
 
 ## BestEffort Recurring Job Cleanup
 1. Set up a `BackupStore` anywhere (since the cleanup fails at the `Engine` level, any `BackupStore` can be used.

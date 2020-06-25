@@ -10,7 +10,7 @@ We're also working on converting the manual tests to the automation test as well
 
 The `controller` below is referring to the Longhorn Engine working as the controller. It's not the Kubernetes controller in the Longhorn Manager.
 
-## Return an error When fail to remount a volume
+## Return an error when fail to remount a volume
 
 ### Case 1: Volume with a corrupted filesystem try to remount
 Steps to reproduce bug:

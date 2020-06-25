@@ -35,6 +35,8 @@ Steps to reproduce bug:
 3. Find and kill the engine instance manager in `Node-1`. Longhorn manager will notice that the instance manager is down and try to bring up a new instance manager e for `Node-1`.
 4. After bringing up the instance manager e, Longhorn manager will try to remount the volume `terminate-immediatly`. The remounting should fail bc the volume does not have a filesystem.
 5. We should see that Longhorn reattached but skip the remount the volume `terminate-immediatly`
+6. Verify the volume can be detached.
+
 
 ## Air gap installation with an instance-manager-image name longer than 63 characters
 

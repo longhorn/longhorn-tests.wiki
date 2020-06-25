@@ -12,7 +12,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 
 ## Return an error When fail to remount a volume
 
-### Version 1: Volume with a corrupted filesystem try to remount
+### Case 1: Volume with a corrupted filesystem try to remount
 Steps to reproduce bug:
 
 1. Create a volume of size 1GB, say `terminate-immediatly` volume.
@@ -28,7 +28,7 @@ Steps to reproduce bug:
 [longhorn-manager-xv5th] time="2020-06-23T18:13:15Z" level=info msg="Event(v1.ObjectReference{Kind:\"Volume\", Namespace:\"longhorn-system\", Name:\"terminate-immediatly\", UID:\"de6ae587-fc7c-40bd-b513-47175ddddf97\", APIVersion:\"longhorn.io/v1beta1\", ResourceVersion:\"4088981\", FieldPath:\"\"}): type: 'Warning' reason: 'Remount' cannot proceed to remount terminate-immediatly on phan-cluster-v3-worker1: cannot get the filesystem type by using the command blkid /dev/longhorn/terminate-immediatly | sed 's/.*TYPE=//g'" 
 ```
 
-### Version 2: Volume with no filesystem try to remount
+### Case 2: Volume with no filesystem try to remount
 
 1. Create a volume of size 1GB, say `terminate-immediatly` volume.
 2. Attach volume `terminate-immediatly` to a node, say `Node-1`

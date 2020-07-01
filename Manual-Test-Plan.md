@@ -31,7 +31,7 @@ Steps to reproduce bug:
 8. After bringing up the instance manager e, Longhorn manager will try to remount the volume `terminate-immediatly`. The remounting should fail bc we already destroyed the filesystem of the volume.
 9. We should see this log message
 ```
-[longhorn-manager-xv5th] time="2020-06-23T18:13:15Z" level=info msg="Event(v1.ObjectReference{Kind:\"Volume\", Namespace:\"longhorn-system\", Name:\"terminate-immediatly\", UID:\"de6ae587-fc7c-40bd-b513-47175ddddf97\", APIVersion:\"longhorn.io/v1beta1\", ResourceVersion:\"4088981\", FieldPath:\"\"}): type: 'Warning' reason: 'Remount' cannot proceed to remount terminate-immediatly on phan-cluster-v3-worker1: cannot get the filesystem type by using the command blkid /dev/longhorn/terminate-immediatly | sed 's/.*TYPE=//g'" 
+[longhorn-manager-xv5th] time="2020-06-23T18:13:15Z" level=info msg="Event(v1.ObjectReference{Kind:\"Volume\", Namespace:\"longhorn-system\", Name:\"terminate-immediatly\", UID:\"de6ae587-fc7c-40bd-b513-47175ddddf97\", APIVersion:\"longhorn.io/v1beta1\", ResourceVersion:\"4088981\", FieldPath:\"\"}): type: 'Warning' reason: 'Remount' cannot proceed to remount terminate-immediatly on phan-cluster-v3-worker1: cannot get the filesystem type by using the command blkid /dev/longhorn/terminate-immediatly | sed 's/.*TYPE=//g'"
 ```
 
 ### Case 2: Volume with no filesystem try to remount
@@ -121,7 +121,7 @@ Note: There appears to be some problems with running `k3s` on `CentOS`, presumab
 ## Instance manager pod recovery [[#870](https://github.com/longhorn/longhorn/issues/870)]:
 1. Create and attach a volume.
 2. Set an invalid value (Too large to crash the instance manager pods. e.g., 10) for `Guaranteed Engine CPU`.
-3. Verify instance(engine/replica) manager pods will be recreated again and again. 
+3. Verify instance(engine/replica) manager pods will be recreated again and again.
 4. Check the managers' log. (Use `kubetail longhorn-manager -n longhorn-system`). Make sure there is no NPE error logs like:
 ```
 [longhorn-manager-67nhs] E1112 21:58:14.037140       1 runtime.go:69] Observed a panic: "send on closed channel" (send on closed channel)

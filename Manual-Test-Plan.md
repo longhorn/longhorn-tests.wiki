@@ -232,3 +232,21 @@ If the `NFS` mount attempted to fall back to `NFSv3`, you should see an error si
 ```
 error listing backups: error listing backup volumes: Failed to execute: /var/lib/longhorn/engine-binaries/longhornio-longhorn-engine-master/longhorn [backup ls --volume-only nfs://longhorn-test-nfs-svc.default:/opt/backupstore], output Cannot mount nfs longhorn-test-nfs-svc.default:/opt/backupstore: Failed to execute: mount [-t nfs4 longhorn-test-nfs-svc.default:/opt/backupstore /var/lib/longhorn-backupstore-mounts/longhorn-test-nfs-svc_default/opt/backupstore], output /usr/sbin/start-statd: 23: /usr/sbin/start-statd: systemctl: not found mount.nfs4: rpc.statd is not running but is required for remote locking. mount.nfs4: Either use '-o nolock' to keep locks local, or start statd. , error exit status 32 , stderr, time="2020-07-02T23:13:33Z" level=error msg="Cannot mount nfs longhorn-test-nfs-svc.default:/opt/backupstore: Failed to execute: mount [-t nfs4 longhorn-test-nfs-svc.default:/opt/backupstore /var/lib/longhorn-backupstore-mounts/longhorn-test-nfs-svc_default/opt/backupstore], output /usr/sbin/start-statd: 23: /usr/sbin/start-statd: systemctl: not found\nmount.nfs4: rpc.statd is not running but is required for remote locking.\nmount.nfs4: Either use '-o nolock' to keep locks local, or start statd.\n, error exit status 32" , error exit status 1
 ```
+
+## Node disconnection test
+https://github.com/longhorn/longhorn/issues/1545
+### Case 1:
+1. Disable the setting auto-salvage.
+2. Create and attach a volume.
+3. Keep writing data to the volume. Disconnect the node that the volume attached to for 100 seconds during the data writing.
+4. Wait for the node back.
+5. The volume will be detached then reattached automatically. And there are some replicas still running after the reattachment.
+
+### Case 2:
+1. Launch Longhorn.
+2. Create multiple volumes.
+3. Attach one volume then disconnect the node that the volume attached to for 100 seconds.
+4. Wait for the node back and the volume becomes `Healthy`.
+5. Repeat step 3~4 for 3 times.
+6. Attach and detach other volumes to the recovered node. All volumes should work fine.
+7. Remove Longhorn and repeat step 1~7 for 3 times.

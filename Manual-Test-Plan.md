@@ -12,8 +12,6 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 
 ## Test S3 backupstore in a cluster sitting behind a Http Proxy
 
-**Reproduce steps:**
-
 1. Create a new instance on Linode and setup an Http Proxy server on the instance as in [this instruction](https://rancher.atlassian.net/wiki/spaces/EN/pages/92831879/Proxy+Setup) (you will have to log in to see the instruction)
 1. Create a cluster using Rancher as below:
      1. Choose AWS EC2 `t2.medium` as the node template. The reason to chose EC2 is that its `security group` makes our lives easier to block the outgoing traffic from the instance and all k8s Pods running inside the instance. I tried Linode and was able to manually block outbound traffic from the host, but fail to block the outbound traffic from k8s's pods. I would be very thankful if somebody can explain to me how to do it on Linode :D.

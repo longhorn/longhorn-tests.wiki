@@ -18,7 +18,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
      1. Using the template, create a cluster of 1 node. Again, having only 1 node make it easier to block outgoing traffic from k8s pods.
      1. Install Longhorn to the cluster. Remember to change the `#replica` to 1 bc we only have 1 node in the cluster. 
      1. Wait for Longhorn to finish the installation.
-     1. deploy `s3-secret` to `longhorn-system` namespace and setup backupstore target to point to your s3 bucket. Create a volume, attach to a pod, write some data into it, and create a backup. At this time, everything should work fine because the EC2 node still has access to the public internet. The `s3-secret` must have HTTP_PROXY, HTTPS_PROXY, and NO_PROXY as below:
+     1. deploy `s3-secret` to `longhorn-system` namespace and setup backupstore target to point to your s3 bucket. Create a volume, attach to a pod, write some data into it, and create a backup. At this time, everything should work fine because the EC2 node still has access to the public internet. The `s3-secret` must have HTTP_PROXY, HTTPS_PROXY, and NO_PROXY as below (remember to convert the values to base64):
     ```shell
     AWS_ACCESS_KEY_ID: <your_aws_access_key_id>
     AWS_SECRET_ACCESS_KEY: <your_aws_secret_access_key>

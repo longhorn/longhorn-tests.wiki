@@ -16,7 +16,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 1. Create a cluster using Rancher as below:
      1. Choose AWS EC2 `t2.medium` as the node template. The reason to chose EC2 is that its `security group` makes our lives easier to block the outgoing traffic from the instance and all k8s Pods running inside the instance. I tried Linode and was able to manually block outbound traffic from the host, but fail to block the outbound traffic from k8s's pods. I would be very thankful if somebody can explain to me how to do it on Linode :D.
      1. Using the template, create a cluster of 1 node. Again, having only 1 node make it easier to block outgoing traffic from k8s pods.
-     1. Install Longhorn to the cluster. Remember to change the `#replica` to 1 bc we only have 1 node in the cluster. 
+     1. Install Longhorn to the cluster. Remember to change the `#replica` to 1 bc we only have 1 node in the cluster.
      1. Wait for Longhorn to finish the installation.
      1. deploy `s3-secret` to `longhorn-system` namespace and setup backupstore target to point to your s3 bucket. Create a volume, attach to a pod, write some data into it, and create a backup. At this time, everything should work fine because the EC2 node still has access to the public internet. The `s3-secret` must have HTTP_PROXY, HTTPS_PROXY, and NO_PROXY as below (remember to convert the values to base64):
     ```shell
@@ -30,7 +30,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
      1. Now the cluster is isolated from the outside world. It can only send outgoing traffic to your personal computer, the rancher node server, and the Http_Proxy. Therefore, the only way to access the internet is through the Proxy because only the Proxy forwards the packets.
      1. Go back and check the `backup` in Longhorn UI. We should see that Longhorn UI successfully to retrieve the backup list.
      1. Try to create a new backup, we should see that the operation success
-     1. If we check the log of the proxy server, we can see every request which was sent by longhorn `manager` and longhorn `engine` sent to AWS S3. 
+     1. If we check the log of the proxy server, we can see every request which was sent by longhorn `manager` and longhorn `engine` sent to AWS S3.
 
 ## Change imagePullPolicy to IfNotPresent Test
 1. Install Longhorn using Helm chart with the new `longhorn master`

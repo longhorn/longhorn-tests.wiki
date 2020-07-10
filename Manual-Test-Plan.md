@@ -10,6 +10,23 @@ We're also working on converting the manual tests to the automation test as well
 
 The `controller` below is referring to the Longhorn Engine working as the controller. It's not the Kubernetes controller in the Longhorn Manager.
 
+## Test S3 backupstore in a cluster sitting behind a Http Proxy
+
+**Reproduce steps:**
+
+1. Create a new instance on Linode and setup an Http Proxy server on the instance as in [this instruction](https://rancher.atlassian.net/wiki/spaces/EN/pages/92831879/Proxy+Setup) (you will have to log in to see the instruction)
+1. Create a cluster using Rancher as below:
+     1. Choose AWS EC2 `t2.medium` as the node template. The reason to chose EC2 is that its `security group` makes our lives easier to block the outgoing traffic from the instance and all k8s Pods running inside the instance. I tried Linode and was able to manually block outbound traffic from the host, but fail to block the outbound traffic from k8s's pods. I would be very thankful if somebody can explain to me how to do it on Linode :D.
+     1. Using the template, create a cluster of 1 node. Again, having only 1 node make it easier to block outgoing traffic from k8s pods.
+     1. Install Longhorn to the cluster. Remember to change the `#replica` to 1 bc we only have 1 node in the cluster. 
+     1. Wait for Longhorn to finish the installation.
+     1. deploy `s3-secret` to `longhorn-system` namespace and setup backupstore target to point to your s3 bucket. Create a volume, attach to a pod, write some data into it, and create a backup. At this time, everything should work fine because the EC2 node still has access to the public internet. The `s3-secret` must have HTTP_PROXY, HTTPS_PROXY, and NO_PROXY as in this [document]()
+     1. Next, we will simulate the setup in the issue by blocking all the outbound traffic from the EC2 instance. Navigate to AWS EC2 console and find the EC2 instance of the cluster. Open the security group for the EC2. Set the outbound traffic as below:<img width="1637" alt="Screen Shot 2020-07-09 at 8 16 00 PM" src="https://user-images.githubusercontent.com/22139961/87112575-0ca3eb80-c221-11ea-86ef-91ed5f8384cc.png">
+     1. Now the cluster is isolated from the outside world. It can only send outgoing traffic to your personal computer, the rancher node server, and the Http_Proxy. Therefore, the only way to access the internet is through the Proxy because only the Proxy forwards the packets.
+     1. Go back and check the `backup` in Longhorn UI. We should see that Longhorn UI successfully to retrieve the backup list.
+
+     1. Try to create a new backup, we should see that the operation success
+
 ## Change imagePullPolicy to IfNotPresent Test
 1. Install Longhorn using Helm chart with the new `longhorn master`
 2. Verify that Engine Image daemonset, Manager daemonset, UI deployment, Driver Deployer deployment has the field `spec.template.spec.containers.imagePullPolicy` set to `IfNotPresent`

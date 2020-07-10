@@ -23,7 +23,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
      1. Now the cluster is isolated from the outside world. It can only send outgoing traffic to your personal computer, the rancher node server, and the Http_Proxy. Therefore, the only way to access the internet is through the Proxy because only the Proxy forwards the packets.
      1. Go back and check the `backup` in Longhorn UI. We should see that Longhorn UI successfully to retrieve the backup list.
      1. Try to create a new backup, we should see that the operation success
-     1. If we check the log of the proxy server, we can see every request longhorn manager and longhorn engine sent to AWS S3. 
+     1. If we check the log of the proxy server, we can see every request longhorn `manager` and longhorn `engine` sent to AWS S3. 
 
 ## Change imagePullPolicy to IfNotPresent Test
 1. Install Longhorn using Helm chart with the new `longhorn master`

@@ -14,6 +14,7 @@ The `controller` below is referring to the Longhorn Engine working as the contro
 1. create a large cluster of many nodes (about 30 nodes)
 1. Install Longhorn v1.0.0
 1. Upgrade Longhorn to v1.0.1
+
 **Expected**: install/upgrade successfully after about 15 mins.
 
 ## Test S3 backupstore in a cluster sitting behind a Http Proxy

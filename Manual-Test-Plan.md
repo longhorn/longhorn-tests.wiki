@@ -10,6 +10,12 @@ We're also working on converting the manual tests to the automation test as well
 
 The `controller` below is referring to the Longhorn Engine working as the controller. It's not the Kubernetes controller in the Longhorn Manager.
 
+## Test install/upgrade on a larger cluster
+1. create a large cluster of many nodes (about 30 nodes)
+1. Install Longhorn v1.0.0
+1. Upgrade Longhorn to v1.0.1
+**Expected**: install/upgrade successfully after about 15 mins.
+
 ## Test S3 backupstore in a cluster sitting behind a Http Proxy
 
 1. Create a new instance on Linode and setup an Http Proxy server on the instance as in [this instruction](https://rancher.atlassian.net/wiki/spaces/EN/pages/92831879/Proxy+Setup) (you will have to log in to see the instruction)

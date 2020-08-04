@@ -9,6 +9,39 @@ We're also working on converting the manual tests to the automation test as well
 # Test cases
 
 The `controller` below is referring to the Longhorn Engine working as the controller. It's not the Kubernetes controller in the Longhorn Manager.
+## Improve node failure handling 
+
+longhorn/longhorn#1105
+1. Set up a cluster of 3 nodes. 
+1. Install Longhorn and set `Default Replica Count = 2`. Because we will turn off one node.
+1. create a SetfullSet with 3 pods. Ex:
+```
+kubectl create -f https://raw.githubusercontent.com/longhorn/longhorn/master/examples/statefulset.yaml
+```
+1. create a volume + pv + pvc named vol1. Create deployment of default ubuntu named shell with usage of pvc vol1 mounted under /mnt/vol1
+
+
+### StatefulSet
+#### if StatefulSet Pod Deletion Policy is set to `never`
+- Find the node which contains one pod of the StatefullSet. Power off the node
+- wait till the `pod.deletionTimestamp` has passed
+- verify no replacement pod generated, the pod stucks at terminating forever.
+
+#### if StatefulSet Pod Deletion Policy is set to `force-delete`
+- Find the node which contains one pod of the StatefullSet. Power off the node
+- wait till pod's status becomes `terminating` and the `pod.deletionTimestamp` has passed (around 7 minutes)
+- verify that the pod is deleted and there is a new replacement pod. 
+- Verify that you can access the volume on the new pod
+
+### Deployment
+#### if StatefulSet Pod Deletion Policy is set to `never` | `force-delete`
+- Find the node which contains one pod of the deployment. Power off the node
+- wait till the `pod.deletionTimestamp` has passed
+- replacement pod will be stuck in Pending state forever
+- force delete the terminating pod
+- wait till replacement pod is running
+- verify that you can access `vol1` via the `shell` replacement pod under /mnt/vol1
+
 
 ## Test install/upgrade on a larger cluster
 1. create a large cluster of many nodes (about 30 nodes)

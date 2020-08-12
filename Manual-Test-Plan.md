@@ -22,26 +22,32 @@ kubectl create -f https://raw.githubusercontent.com/longhorn/longhorn/master/exa
 
 
 ### StatefulSet
-#### if StatefulSet Pod Deletion Policy is set to `never`
+#### if `NodeDownPodDeletionPolicy ` is set to `do-nothing ` | `delete-deployment-pod`
 - Find the node which contains one pod of the StatefullSet. Power off the node
-- wait till the `pod.deletionTimestamp` has passed
+- wait till the `pod.deletionTimestamp + pod.deletionGracePeriodSeconds` has passed
 - verify no replacement pod generated, the pod stucks at terminating forever.
 
-#### if StatefulSet Pod Deletion Policy is set to `force-delete`
+#### if `NodeDownPodDeletionPolicy ` is set to `delete-statefulset-pod ` | `delete-both-statefulset-and-deployment-pod`
 - Find the node which contains one pod of the StatefullSet. Power off the node
-- wait till pod's status becomes `terminating` and the `pod.deletionTimestamp` has passed (around 7 minutes)
+- wait till pod's status becomes `terminating` and the `pod.deletionTimestamp + pod.deletionGracePeriodSeconds` has passed (around 7 minutes)
 - verify that the pod is deleted and there is a new replacement pod. 
-- Verify that you can access the volume on the new pod
+- Verify that you can access/read/write the volume on the new pod
 
 ### Deployment
-#### if StatefulSet Pod Deletion Policy is set to `never` | `force-delete`
+#### if `NodeDownPodDeletionPolicy ` is set to `do-nothing ` | `delete-statefulset-pod`
 - Find the node which contains one pod of the deployment. Power off the node
-- wait till the `pod.deletionTimestamp` has passed
+- wait till the `pod.deletionTimestamp + pod.deletionGracePeriodSeconds` has passed
 - replacement pod will be stuck in Pending state forever
 - force delete the terminating pod
 - wait till replacement pod is running
 - verify that you can access `vol1` via the `shell` replacement pod under /mnt/vol1
-
+#### if `NodeDownPodDeletionPolicy ` is set to `delete-deployment-pod ` | `delete-both-statefulset-and-deployment-pod`
+- Find the node which contains one pod of the deployment. Power off the node
+- wait till the `pod.deletionTimestamp + pod.deletionGracePeriodSeconds` has passed
+- verify that the pod is deleted and there is a new replacement pod. 
+- verify that you can access `vol1` via the `shell` replacement pod under /mnt/vol1
+### Other kinds
+- Verify that Longhorn never deletes any other pod on the downed node.
 
 ## Test install/upgrade on a larger cluster
 1. create a large cluster of many nodes (about 30 nodes)

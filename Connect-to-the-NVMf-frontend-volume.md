@@ -26,7 +26,7 @@ vol1-e-0   v2            running   ip-172-31-38-206   instance-manager-8098febec
 > kl get engine vol1-e-0 -o yaml | grep endpoint:
   endpoint: nvmf://10.42.0.30:20006/nqn.2023-01.io.longhorn.spdk:vol1-e-0
 ```
-
+* `nvmf://10.42.0.30:20006/nqn.2023-01.io.longhorn.spdk:vol1-e-0` is the endpoint
 ## 3. Connect to NVMe device 
 * Parse the endpoint
    * `nvmf://10.42.0.30:20006/nqn.2023-01.io.longhorn.spdk:vol1-e-0`

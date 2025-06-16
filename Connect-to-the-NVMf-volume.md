@@ -1,5 +1,5 @@
 ## 0. Summary
-This document describes how to connect to a Longhorn v2 volume using the `nvmf` frontend.
+This document describes how to connect to a Longhorn `nvmf` frontend v2 volume.
 * From NVMf volume engine, we can get endpoint information as below
    * `nvmf://{IP}:{Port}/{NQN}`
 * Connect to the NVMf device on host machine
@@ -54,7 +54,7 @@ vol1-e-0   v2            running   ip-172-31-38-206   instance-manager-8098febec
    > lsblk | grep nvme0n1
    nvme0n1 259:1    0   20G  0 disk 
    ```
-## 4. Disconnect the NVMe devive 
+## 4. Disconnect the NVMe device 
 * disconnect command: `nvme disconnect -n {NQN}`
    * After logout, the `/dev/nvme0n1` disappear
    ```bash
